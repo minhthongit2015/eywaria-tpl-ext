@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "package": "packages/extension",
+      "disposition": "optional",
+      "basis": "local-only",
+      "reason": "The popup and the options page work with no account and no server, so the account entry is a button and never a gate: the shared account pages (shown by the options page at #/account/*), several accounts at once and the account menu are mounted, and none of them waits for the server. An extension page is served from a chrome-extension:// or moz-extension:// origin, which a mailed link can never return to (only https or loopback http are accepted), so no origin is registered and the mail-link pages (verify email, reset password, confirm email change) complete only on a web delivery of this eywarian id.",
+      "resumptionStore": "chrome.storage.local",
+      "resumptionOrigin": "after-packaging",
+      "resumptionReason": "The store is chrome.storage.local (isolated from web pages and other extensions, readable from the profile on disk: there is no OS store in an extension). The extension origin carries its id (chrome-extension://<id>), which exists only once the extension is packaged, so it cannot be registered at generation: add it to origins of eywaria.registration.json then. Until then the server refuses to issue and the page behaves as without resumption."
+    }
+  ]
+}

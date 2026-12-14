@@ -1,0 +1,27 @@
+{
+  "$schema": "../../eywaria/packages/system/cli/registry-cli/schema/eywaria.registration.schema.json",
+  "schemaVersion": 1,
+  "eywarians": [
+    {
+      "eywarianId": "eywaria-tpl-ext",
+      "displayName": "Browser extension",
+      "kind": "app",
+      "definitions": ["packages/eywarian/src"],
+      "users": "owner-reach"
+    }
+  ],
+  "apps": [
+    {
+      "id": "eywaria-tpl-ext-extension",
+      "name": "Browser extension",
+      "kind": "browser-extension",
+      "path": "packages/extension",
+      "eywarian": "eywaria-tpl-ext",
+      "channels": ["browser-extension", "firefox-addons"],
+      "build": {
+        "command": "pnpm build",
+        "output": ".output"
+      }
+    }
+  ]
+}

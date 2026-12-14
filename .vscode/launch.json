@@ -1,0 +1,50 @@
+{
+  // Debugging goes through the package scripts rather than around them: a
+  // launch config that spells out its own runtime invocation is a second
+  // definition of how this app starts, and it is the one nobody updates.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Extension: debug in Chrome",
+      "detail": "WXT opens its own browser profile; attach the debugger to it",
+      "type": "chrome",
+      "request": "attach",
+      "port": 4282,
+      "webRoot": "${workspaceFolder}/packages/extension",
+      "presentation": {
+        "group": "1-run",
+        "order": 1
+      }
+    },
+    {
+      "name": "Tests: current file (debug)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "vitest", "run", "--no-file-parallelism", "${relativeFile}"],
+      "cwd": "${workspaceFolder}",
+      "autoAttachChildProcesses": true,
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "presentation": {
+        "group": "2-tests",
+        "order": 1
+      }
+    },
+    {
+      "name": "Tests: whole suite (debug)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["exec", "vitest", "run", "--no-file-parallelism"],
+      "cwd": "${workspaceFolder}",
+      "autoAttachChildProcesses": true,
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "presentation": {
+        "group": "2-tests",
+        "order": 2
+      }
+    }
+  ]
+}

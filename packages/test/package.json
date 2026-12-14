@@ -1,0 +1,25 @@
+{
+  "name": "@eywaria-tpl-ext/test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The only package that owns test files — extension storage, the core API, and the eywarian contract",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@eywaria-tpl-ext/client": "workspace:*",
+    "@eywaria-tpl-ext/core": "workspace:*",
+    "@eywaria-tpl-ext/eywarian": "workspace:*",
+    "@eywaria/eywarian-core": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "typescript": "6.0.3",
+    "vitest": "4.1.7",
+    "wxt": "0.20.26"
+  }
+}

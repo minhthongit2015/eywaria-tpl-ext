@@ -1,0 +1,36 @@
+{
+  "name": "@eywaria-tpl-ext/extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The deployable browser extension: WXT entrypoints, manifest generation, and platform wiring.",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "wxt zip",
+    "zip:firefox": "wxt zip -b firefox",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "@eywaria-tpl-ext/client": "workspace:*",
+    "@eywaria-tpl-ext/core": "workspace:*",
+    "@eywaria-tpl-ext/eywarian": "workspace:*",
+    "@eywaria-libs/ui-integrations": "workspace:*",
+    "@eywaria-libs/ui-library": "workspace:*",
+    "@eywaria-libs/ui-prebuilt": "workspace:*",
+    "@eywaria/eywaria-client-core": "workspace:*",
+    "@eywaria/eywaria-client-solidjs": "workspace:*",
+    "@solidjs/router": "1.0.0",
+    "solid-js": "1.9.15",
+    "wxt": "0.20.26"
+  },
+  "devDependencies": {
+    "@eywaria-libs/eywarian-vite": "workspace:*",
+    "@types/node": "22.15.21",
+    "@wxt-dev/module-solid": "1.1.4",
+    "typescript": "6.0.3"
+  }
+}
